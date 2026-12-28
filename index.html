@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>AULA F87 PRO — веб-драйвер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AULA F87 PRO">
+        <span class="brand-mark">A</span>
+        <span><b>AULA</b><small>F87 PRO WEB DRIVER</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="connectionBadge" class="status"><i></i><span id="connectionText">Не подключено</span></span>
+        <button id="connectBtn" class="btn btn-primary">Подключить клавиатуру</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> WEB CONFIGURATOR</div>
+          <h1>Твоя клавиатура.<br><em>Твои правила.</em></h1>
+          <p>Настрой подсветку AULA F87 PRO прямо в браузере. Без установки программ.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroConnect">Подключить устройство <span>↗</span></button>
+            <span class="subtle">Chrome / Edge · WebHID · HTTPS</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="keyboard">
+            <div class="kb-top"><span> AULA </span><span>F87 PRO</span></div>
+            <div class="kb-keys" id="heroKeys"></div>
+            <div class="kb-glow"></div>
+          </div>
+          <div class="art-label">87 KEYS <b>RGB</b></div>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Разделы">
+        <button class="tab active" data-tab="lighting">Подсветка</button>
+        <button class="tab" data-tab="drawing">Рисование</button>
+        <button class="tab" data-tab="about">Устройство</button>
+      </nav>
+
+      <section id="lightingPanel" class="panel">
+        <div class="section-heading">
+          <div><span class="eyebrow">01 / LIGHTING</span><h2>Настройка RGB</h2><p>Выбери цвет и примени его к клавиатуре.</p></div>
+          <span class="tag">LIVE CONFIG</span>
+        </div>
+        <div class="lighting-layout">
+          <article class="card color-card">
+            <label class="field-label" for="colorPicker">Основной цвет</label>
+            <div class="color-control">
+              <input id="colorPicker" type="color" value="#8b5cf6">
+              <div><b id="colorHex">#8B5CF6</b><small>Выбранный цвет</small></div>
+            </div>
+            <label class="field-label" for="brightness">Яркость <b id="brightnessValue">100%</b></label>
+            <input id="brightness" class="range" type="range" min="0" max="100" value="100">
+            <div class="preset-title">Быстрые цвета</div>
+            <div class="swatches">
+              <button data-color="#8b5cf6" style="--swatch:#8b5cf6" aria-label="Фиолетовый"></button>
+              <button data-color="#22d3ee" style="--swatch:#22d3ee" aria-label="Голубой"></button>
+              <button data-color="#22c55e" style="--swatch:#22c55e" aria-label="Зелёный"></button>
+              <button data-color="#f97316" style="--swatch:#f97316" aria-label="Оранжевый"></button>
+              <button data-color="#ef4444" style="--swatch:#ef4444" aria-label="Красный"></button>
+              <button data-color="#f8fafc" style="--swatch:#f8fafc" aria-label="Белый"></button>
+              <button data-color="#111827" style="--swatch:#111827" aria-label="Чёрный"></button>
+            </div>
+            <button id="applyColorBtn" class="btn btn-primary btn-wide">Отправить на клавиатуру <span>→</span></button>
+            <p class="hint">Для отправки устройство должно быть подключено. Если клавиатура не определяется, открой страницу в Chrome или Edge.</p>
+          </article>
+          <article class="card preview-card">
+            <div class="preview-head"><div><span class="eyebrow">PREVIEW</span><h3>Предпросмотр клавиатуры</h3></div><span class="live-dot">● LIVE</span></div>
+            <div id="keyboardPreview" class="keyboard-preview"></div>
+            <div class="preview-foot"><span>Цвет применяется ко всем клавишам</span><span id="previewColor">#8B5CF6</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="drawingPanel" class="panel hidden">
+        <div class="section-heading">
+          <div><span class="eyebrow">02 / PIXEL STUDIO</span><h2>Рисование на клавишах</h2><p>Создай собственный рисунок и отправь его на устройство.</p></div>
+          <span class="tag">CUSTOM RGB</span>
+        </div>
+        <div class="card studio-card">
+          <div class="studio-toolbar">
+            <div class="tool-group">
+              <button class="tool active" data-tool="brush">✎ Кисть</button>
+              <button class="tool" data-tool="eraser">⌫ Ластик</button>
+              <button class="tool" data-tool="fill">▧ Заливка</button>
+            </div>
+            <div class="tool-group">
+              <label class="mini-color">Цвет <input id="drawColor" type="color" value="#8b5cf6"></label>
+              <button id="clearDrawing" class="btn btn-quiet">Очистить</button>
+              <button id="exportDrawing" class="btn btn-quiet">Экспорт JSON</button>
+              <label class="btn btn-quiet file-label">Импорт JSON<input id="importDrawing" type="file" accept="application/json"></label>
+            </div>
+          </div>
+          <div class="drawing-wrap"><div id="drawingGrid" class="drawing-grid" aria-label="Сетка клавиш"></div></div>
+          <div class="studio-bottom">
+            <span class="hint">Нажимай на клавиши или зажми кнопку мыши и веди по сетке.</span>
+            <button id="sendDrawing" class="btn btn-primary">Отправить рисунок <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="aboutPanel" class="panel hidden">
+        <div class="section-heading"><div><span class="eyebrow">03 / DEVICE</span><h2>Устройство и подключение</h2><p>Информация о текущем соединении.</p></div></div>
+        <div class="info-grid">
+          <article class="card info-card"><span class="info-icon">⌨</span><small>Устройство</small><b id="deviceName">Не подключено</b></article>
+          <article class="card info-card"><span class="info-icon">◉</span><small>Статус</small><b id="deviceStatus">Ожидание подключения</b></article>
+          <article class="card info-card"><span class="info-icon">↗</span><small>Интерфейс</small><b>WebHID API</b></article>
+        </div>
+        <article class="card help-card"><h3>Как подключить</h3><ol><li>Подключи клавиатуру кабелем USB.</li><li>Открой сайт в актуальном Google Chrome или Microsoft Edge.</li><li>Нажми «Подключить клавиатуру» и выбери AULA F87 PRO в окне браузера.</li><li>После подключения открой раздел подсветки или рисования.</li></ol><p class="hint">WebHID работает только в защищённом контексте: HTTPS или localhost. На GitHub Pages HTTPS включён автоматически.</p></article>
+      </section>
+    </main>
+    <footer><span>AULA F87 PRO <b>WEB DRIVER</b></span><span>Неофициальный браузерный интерфейс</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
